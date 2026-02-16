@@ -8,6 +8,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
     <style>
+        :root {
+            --primary-color: #2563EB;
+            --text-secondary: #6B7280;
+            --border-primary: #E5E7EB;
+        }
+
         .terms-content {
             max-width: 800px;
             margin: 0 auto;
@@ -16,19 +22,20 @@
 
         .terms-section {
             margin-bottom: 2rem;
-            background: rgba(17, 34, 64, 0.3);
-            border: 1px solid rgba(100, 255, 218, 0.1);
+            background: #FFFFFF;
+            border: 1px solid var(--border-primary);
             border-radius: 8px;
             padding: 2rem;
         }
 
         .terms-section h2 {
-            color: #64ffda;
+            color: var(--primary-color);
             margin-bottom: 1rem;
+            text-shadow: none;
         }
 
         .terms-section p {
-            color: #8892b0;
+            color: var(--text-secondary);
             line-height: 1.6;
             margin-bottom: 1rem;
         }
@@ -39,7 +46,7 @@
         }
 
         .terms-section li {
-            color: #8892b0;
+            color: var(--text-secondary);
             margin-bottom: 0.5rem;
             padding-left: 1.5rem;
             position: relative;
@@ -49,7 +56,7 @@
             content: "→";
             position: absolute;
             left: 0;
-            color: #64ffda;
+            color: var(--primary-color);
         }
     </style>
 </head>

@@ -1,34 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <title>DeepFake Detection</title>
     <style>
+        :root {
+            --primary-color: #2563EB;
+            --primary-hover: #1D4ED8;
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F9FAFB;
+            --text-primary: #111827;
+            --text-secondary: #6B7280;
+            --border-primary: #E5E7EB;
+            --color-success: #10B981;
+            --color-error: #EF4444;
+        }
+
         body {
             margin: 0;
             padding: 0;
-            background-color: #0d0b1f;
-            color: #ffffff;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
             font-family: 'Inter', sans-serif;
             text-align: center;
         }
 
         .navbar {
-            background: #12122c;
+            background: var(--bg-primary);
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             position: sticky;
             top: 0;
             z-index: 1000;
         }
 
         .navbar-brand {
-            color: #00f2ff;
+            color: var(--primary-color);
             font-size: 1.8rem;
             font-weight: bold;
             text-decoration: none;
@@ -36,11 +49,11 @@
         }
 
         .navbar-brand:hover {
-            color: #00c2cc;
+            color: var(--primary-hover);
         }
 
         .nav-link {
-            color: white;
+            color: var(--text-primary);
             text-decoration: none;
             padding: 0.6rem 1.2rem;
             font-size: 1rem;
@@ -49,20 +62,20 @@
         }
 
         .nav-link:hover {
-            background: rgba(0, 242, 255, 0.2);
-            color: #00f2ff;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
         }
 
         .nav-link.highlight {
-            background: #00f2ff;
-            color: #0a091b;
+            background: var(--primary-color);
+            color: var(--bg-primary);
             font-weight: 600;
             padding: 0.7rem 1.5rem;
             border-radius: 8px;
         }
 
         .nav-link.highlight:hover {
-            background: #00c2cc;
+            background: var(--primary-hover);
         }
 
         .container {
@@ -75,26 +88,33 @@
         h1 {
             font-size: 2.8rem;
             margin-bottom: 10px;
-            color: #00f2ff;
+            color: var(--primary-color);
         }
 
         .form-container {
-            background: #1b1b3a;
+            background: var(--bg-primary);
             padding: 30px;
             border-radius: 12px;
             width: 400px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
             text-align: center;
             margin-top: 20px;
+            border: 1px solid var(--border-primary);
         }
 
         .upload-box {
-            border: 2px dashed #00f2ff;
+            border: 2px dashed var(--primary-color);
             padding: 20px;
             width: 100%;
             border-radius: 10px;
             cursor: pointer;
             margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .upload-box:hover {
+            background: rgba(37, 99, 235, 0.05);
+            border-color: var(--primary-hover);
         }
 
         .upload-box input {
@@ -102,8 +122,8 @@
         }
 
         .btn {
-            background-color: #00f2ff;
-            color: black;
+            background-color: var(--primary-color);
+            color: var(--bg-primary);
             padding: 14px 28px;
             font-size: 18px;
             font-weight: bold;
@@ -114,29 +134,53 @@
         }
 
         .btn:hover {
-            background-color: #00c2cc;
+            background-color: var(--primary-hover);
         }
 
         .result {
             margin-top: 15px;
             font-size: 1.2rem;
+            color: var(--text-primary);
+            padding: 15px;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 8px;
+            border: 1px solid var(--border-primary);
+        }
+
+        .error {
+            color: var(--color-error);
+            background: rgba(239, 68, 68, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .image-preview {
+            border: 1px solid var(--border-primary);
+            border-radius: 8px;
+            max-width: 300px;
+            max-height: 300px;
         }
 
         .footer {
             margin-top: 50px;
             padding: 20px;
-            background-color: #12122c;
-            color: white;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
             font-size: 14px;
+            border-top: 1px solid var(--border-primary);
         }
     </style>
 </head>
+
 <body>
 
     <div class="navbar">
         <a href="{{ url_for('homepage') }}" class="navbar-brand">DeepFake Detection</a>
-        <div>
-            <a href="{{ url_for('detect') }}" class="nav-link highlight">Video Detect</a>
+        <div class="navbar-nav">
+            <a href="{{ url_for('detect') }}" class="nav-link">Detect Video</a>
+            <a href="{{ url_for('image_detect') }}" class="nav-link active">Detect Image</a>
+            <a href="{{ url_for('audio_detect') }}" class="nav-link">Audio Detection</a>
             <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
         </div>
     </div>
@@ -150,7 +194,8 @@
         <h2>Upload an Image</h2>
         <div class="form-container">
             <form action="/image-detect" method="post" enctype="multipart/form-data">
-                <input type="file" id="fileUpload" style="margin: 20px;" name="image" accept="image/*" required onchange="previewImage(event)"><br>
+                <input type="file" id="fileUpload" style="margin: 20px;" name="image" accept="image/*" required
+                    onchange="previewImage(event)"><br>
                 <img id="preview" class="image-preview" style="width: 100px; margin: auto;">
                 <br>
                 <button class="btn" type="submit">Detect</button>
@@ -169,7 +214,7 @@
     </div>
 
     <div class="footer">
-        <p>&copy; 2025 DeepFake Detection</p>
+        <p>&copy; 2026 DeepFake Detection</p>
     </div>
 
     <script>
@@ -177,7 +222,7 @@
             const file = event.target.files[0];
             if (file) {
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     const preview = document.getElementById('preview');
                     preview.src = e.target.result;
                     preview.style.display = 'block';
@@ -190,4 +235,5 @@
 
 
 </body>
+
 </html>
